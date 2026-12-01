@@ -1,0 +1,36 @@
+{
+  "name": "purissa-hostinger",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0 <25"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/build-server.mjs",
+    "start": "node build/server/index.js",
+    "demo": "node scripts/demo.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:mysql": "node scripts/test-mysql.mjs",
+    "check": "node scripts/check-config.mjs",
+    "admin:configure": "node scripts/configure-admin.mjs",
+    "db:migrate": "node scripts/migrate.mjs",
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs",
+    "export:sites": "node scripts/export-sites.mjs",
+    "format": "prettier --write src server scripts tests vite.config.js"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.5",
+    "mysql2": "3.25.0",
+    "@aws-sdk/client-s3": "3.1180.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.7",
+    "@vitejs/plugin-react": "6.3.0",
+    "prettier": "3.9.10"
+  }
+}

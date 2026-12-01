@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.local/
+.env
+.env.*
+!.env.example
+backups/
+*.log
+*.pid
+.DS_Store
+build/
+.sites-runtime/
