@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import Media, { preloadMedia } from './Media.jsx';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useCarousel } from '../hooks.js';
 import { Lightbox } from './Shared.jsx';
@@ -65,6 +66,7 @@ export function EventCarousel() {
     : event.updatedAt
       ? event.images.map((image) => ({
           image: image.url,
+          media: image,
           label: 'EVENT PURISSA',
           title: event.title,
           emphasis: '',
@@ -73,6 +75,15 @@ export function EventCarousel() {
         }))
       : originalSlides;
   const state = useCarousel(slides.length, 6500);
+  useEffect(() => {
+    preloadMedia(
+      [
+        slides[(state.index + 1) % slides.length]?.media || {
+          src: slides[(state.index + 1) % slides.length]?.image,
+        },
+      ].filter(Boolean),
+    );
+  }, [state.index, events]);
   if (!slides.length) return null;
   return (
     <section
@@ -90,10 +101,19 @@ export function EventCarousel() {
             aria-hidden={state.index !== i}
             inert={state.index !== i}
           >
-            <div
-              className="hero-image"
-              style={{ '--slide-image': `url(${slide.image})` }}
-            />
+            <div className="hero-media">
+              {[
+                state.index,
+                (state.index + 1) % slides.length,
+                (state.index + slides.length - 1) % slides.length,
+              ].includes(i) && (
+                <Media
+                  media={slide.media || { src: slide.image }}
+                  active={state.index === i && !state.paused}
+                  priority={i === 0}
+                />
+              )}
+            </div>
             <div className="hero-content">
               <div className="eyebrow">{slide.label}</div>
               <h2>
@@ -132,6 +152,9 @@ export function Gallery() {
   );
   const [selected, setSelected] = useState(null);
   const state = useCarousel(groups.length, 5500, Boolean(selected));
+  useEffect(() => {
+    preloadMedia(groups[(state.index + 1) % groups.length] || []);
+  }, [state.index, allImages]);
   if (!images.length)
     return (
       <section className="section">
@@ -165,11 +188,21 @@ export function Gallery() {
                   key={image.id}
                   onClick={() => setSelected(image)}
                 >
-                  <img
-                    src={image.src}
-                    loading={state.index === i ? 'eager' : 'lazy'}
-                    alt={image.alt}
-                  />
+                  {[
+                    state.index,
+                    (state.index + 1) % groups.length,
+                    (state.index + groups.length - 1) % groups.length,
+                  ].includes(i) ? (
+                    <Media
+                      showControl={false}
+                      media={image}
+                      alt={image.alt}
+                      active={state.index === i && !state.paused}
+                      priority={i === 0}
+                    />
+                  ) : (
+                    <span className="media-reserved" />
+                  )}
                   <span>
                     <small>PURISSA / {image.id.slice(0, 2)}</small>
                     {image.title} <b>↗</b>

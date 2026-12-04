@@ -1,4 +1,4 @@
-import { openCookieSettings } from './MarketingConsent.jsx';
+import Media, { preloadMedia } from './Media.jsx';
 import { useContent } from '../content.jsx';
 import legacyEvent from '../data/legacyEvent.json';
 import { useEffect, useRef, useState } from 'react';
@@ -20,7 +20,7 @@ export function Header() {
         >
           <img
             className="logo"
-            src="/assets/brand/purissa-logo.jpg"
+            src={import.meta.env.BASE_URL + 'assets/brand/purissa-logo.jpg'}
             alt="Purissa Sakyant"
             width="190"
             height="76"
@@ -60,7 +60,7 @@ export function Footer() {
         <Link className="brand" to="/" aria-label="Purissa beranda">
           <img
             className="logo"
-            src="/assets/brand/purissa-logo.jpg"
+            src={import.meta.env.BASE_URL + 'assets/brand/purissa-logo.jpg'}
             alt="Purissa Sakyant"
             width="160"
             height="70"
@@ -98,9 +98,6 @@ export function Footer() {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Purissa Sakyant</span>
         <span>Jakarta Barat, Indonesia</span>
-        <button className="cookie-settings" onClick={openCookieSettings}>
-          Pengaturan cookie
-        </button>
       </div>
     </footer>
   );
@@ -146,7 +143,7 @@ export function BrandIcon({ name }) {
   return (
     <img
       className={'brand-icon brand-icon-' + file}
-      src={'/assets/social/' + file + '.svg'}
+      src={import.meta.env.BASE_URL + 'assets/social/' + file + '.svg'}
       alt=""
       aria-hidden="true"
       width="28"
@@ -290,7 +287,7 @@ export function Lightbox({ image, onClose }) {
       </button>
       {image && (
         <>
-          <img src={image.src} alt={image.alt} />
+          <Media media={image} alt={image.alt} priority />
           {(image.title || image.caption) && (
             <div className="lightbox-caption">
               <strong>{image.title}</strong>

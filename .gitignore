@@ -10,3 +10,14 @@ backups/
 .DS_Store
 build/
 .sites-runtime/
+
+admin-dist/
+android/.gradle/
+android/local.properties
+android/app/build/
+*.keystore
+*.jks
+android/build/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.*.json

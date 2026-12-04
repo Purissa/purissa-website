@@ -1,0 +1,1 @@
+Historical Hostinger/MySQL/SQLite migration source. Not used by the current Pages/R2/local-admin builds. See the main README for current instructions. The pre-change ZIP is the complete runnable backup. The export:sites command retains the old Sites data-export tool for the final content migration.

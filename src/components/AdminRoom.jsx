@@ -1,4 +1,5 @@
-import { api, prepareImage } from '../adminApi.js';
+import Media from './Media.jsx';
+import { api, prepareMedia } from '../adminApi.js';
 import ImageManager from './ImageManager.jsx';
 import { contentSaved } from '../content.jsx';
 import { useDeferredValue, useEffect, useRef, useState } from 'react';
@@ -12,7 +13,7 @@ const blank = () => ({
   endDate: '',
   caption: '',
   images: [],
-  status: 'draft',
+  status: 'published',
 });
 export default function AdminRoom() {
   const [session, setSession] = useState(undefined),
@@ -104,7 +105,7 @@ export default function AdminRoom() {
     setError('');
     try {
       for (const file of files) {
-        const blob = await prepareImage(file);
+        const { blob, posterBlob } = await prepareMedia(file);
         const url = URL.createObjectURL(blob);
         urls.current.add(url);
         const temporary = crypto.randomUUID();
@@ -123,6 +124,7 @@ export default function AdminRoom() {
               'Content-Type': 'image/webp',
             },
             body: blob,
+            posterBlob,
           });
           setDraft((current) => ({
             ...current,
@@ -171,7 +173,7 @@ export default function AdminRoom() {
       setNotice(
         status === 'published'
           ? 'Event telah dipublikasikan di Beranda dan tab Event.'
-          : 'Draft tersimpan. Belum tampil di halaman publik.',
+          : 'Perubahan tersimpan.',
       );
     } catch (e) {
       setError(e.message);
@@ -289,14 +291,17 @@ export default function AdminRoom() {
               <div>
                 <div className="eyebrow">EVENT MANAGEMENT</div>
                 <h1>{mode === 'edit' ? 'Edit Events' : 'Add Events'}</h1>
-                <p>Susun cerita Anda. Lihat hasilnya, lalu publikasikan.</p>
+                <p>
+                  Ubah konten, lihat preview, lalu Save untuk memperbarui
+                  website.
+                </p>
               </div>
               <span className="admin-status">
                 {dirty
                   ? 'Perubahan belum disimpan'
                   : draft.status === 'published'
                     ? 'Published'
-                    : 'Draft'}
+                    : 'Tersimpan'}
               </span>
             </div>
             {mode === 'edit' && (
@@ -318,7 +323,9 @@ export default function AdminRoom() {
                     {events.map((event) => (
                       <option key={event.id} value={event.id}>
                         {event.title} ·{' '}
-                        {event.status === 'published' ? 'Published' : 'Draft'}
+                        {event.status === 'published'
+                          ? 'Published'
+                          : 'Tersimpan'}
                       </option>
                     ))}
                   </select>
@@ -386,27 +393,31 @@ export default function AdminRoom() {
                     />
                   </label>
                   <div className="admin-upload-heading">
-                    <h3>Gambar event</h3>
+                    <h3>Media event</h3>
                     <span>{draft.images.length}/6</span>
                   </div>
                   <label className="admin-upload">
-                    {uploading ? 'Mengunggah gambar…' : '＋ Pilih gambar'}
+                    {uploading ? 'Menyiapkan media…' : '＋ Pilih media'}
                     <input
                       type="file"
-                      accept="image/jpeg,image/png,image/webp"
+                      accept="image/jpeg,image/png,image/webp,video/mp4"
                       multiple
                       disabled={uploading || draft.images.length >= 6}
                       onChange={upload}
                     />
                     <small>
-                      JPG, PNG, WebP · maksimal 5 MB / gambar. Gambar pertama
-                      menjadi cover.
+                      JPG, PNG, WebP, MP4 · gambar maksimal 5 MB, MP4 maksimal
+                      500 MB. Media pertama menjadi cover.
                     </small>
                   </label>
                   <div className="admin-image-list">
                     {draft.images.map((image, index) => (
                       <div className="admin-image-row" key={image.id}>
-                        <img src={image.url} alt={'Gambar ' + (index + 1)} />
+                        <Media
+                          media={image}
+                          src={image.url}
+                          alt={'Gambar ' + (index + 1)}
+                        />
                         <label>
                           {index === 0 ? 'Cover' : 'Gambar ' + (index + 1)}
                           <input
@@ -470,25 +481,15 @@ export default function AdminRoom() {
                   )}
                   <div className="admin-actions">
                     <button
-                      className="button"
-                      disabled={busy || uploading}
-                      onClick={() => save('draft')}
-                    >
-                      {busy ? 'Menyimpan…' : 'Simpan draft'}
-                    </button>
-                    <button
                       className="button gold"
                       disabled={busy || uploading}
                       onClick={() => save('published')}
                     >
-                      {draft.status === 'published'
-                        ? 'Perbarui event'
-                        : 'Publikasikan ↗'}
+                      {busy ? 'Menyimpan…' : 'Save'}
                     </button>
                   </div>
                   <small>
-                    Draft hanya terlihat oleh admin. Publikasi menampilkan event
-                    di website.
+                    Save mengunggah media dan memperbarui konten website.
                   </small>
                 </section>
                 <section className="admin-preview">
@@ -530,7 +531,7 @@ export default function AdminRoom() {
                 </button>
               </div>
               {!events.length ? (
-                <p>Belum ada event. Draft pertama Anda akan muncul di sini.</p>
+                <p>Belum ada event. Event pertama Anda akan muncul di sini.</p>
               ) : (
                 events.map((event) => (
                   <button
@@ -545,7 +546,8 @@ export default function AdminRoom() {
                       </small>
                     </span>
                     <span>
-                      {event.status === 'published' ? 'Published' : 'Draft'} →
+                      {event.status === 'published' ? 'Published' : 'Tersimpan'}{' '}
+                      →
                     </span>
                   </button>
                 ))

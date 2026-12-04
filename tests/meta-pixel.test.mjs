@@ -136,3 +136,10 @@ test('Official Instagram and TikTok links send distinct click events without pro
   tracker.consent(false);
   assert.equal(tracker.contact(tiktok), false);
 });
+
+test('banner-free tracking preserves an earlier explicit rejection', async () => {
+  const { trackingAllowed } = await import('../src/metaPixel.js');
+  assert.equal(trackingAllowed(null), true);
+  assert.equal(trackingAllowed('accepted'), true);
+  assert.equal(trackingAllowed('rejected'), false);
+});

@@ -1,3 +1,4 @@
+import Media, { preloadMedia } from './Media.jsx';
 import { useContent, useGeneralImage } from '../content.jsx';
 import legacyEvent from '../data/legacyEvent.json';
 import { Link } from 'react-router-dom';
@@ -33,7 +34,7 @@ export function HomeIntro({ imageOverride } = {}) {
         </div>
       </div>
       <div className="intro-visual">
-        <img src={image.src} alt={image.alt} />
+        <Media media={image} alt={image.alt} priority />
         <span>{image.caption}</span>
       </div>
     </section>
@@ -107,7 +108,7 @@ export function HomeGallery() {
       </div>
       <div className="preview-grid">
         {previewImages.map((image) => (
-          <img key={image.id} src={image.src} alt={image.alt} loading="lazy" />
+          <Media key={image.id} media={image} alt={image.alt} />
         ))}
       </div>
     </section>
@@ -135,7 +136,7 @@ export function Philosophy({ imageOverride } = {}) {
   return (
     <section className="philosophy section" id="philosophy">
       <div className="ritual-photo">
-        <img src={image.src} alt={image.alt} loading="lazy" />
+        <Media media={image} alt={image.alt} />
         <span>{image.caption}</span>
       </div>
       <div>

@@ -1,26 +1,19 @@
-# Verification status — 2026-11-30
+# Verification of the Pages/R2/local-editor iteration
 
-Completed locally:
+- Source backup made before changes: purissa-before-pages-r2-2026-12-03.zip.
+- Public and local-admin builds pass independently. Public artifact scanner confirms no S3 client, upload secret handling or local editor code leaks into dist.
+- 14 current tests pass: content validation and dates/URLs, conditional JSON writes, initialization only on 404, conflicts, malformed reads, multipart upload completion/abort, endpoint restrictions, in-memory selection and Save failure/retry, and the existing Pixel consent/contact tests.
+- Browser checks: existing event values load into the reused editor; changing Hook immediately changes preview; one Save action updates the isolated test store exactly once. No real R2 write was made.
+- Browser checks: muted looping inline sample MP4 autoplays (readyState 4, paused false) and can be paused. Gallery direct /gallery/ route and manual carousel controls work. The black/gold layout is preserved.
+- Windows portable launcher compiled and smoke-tested: the EXE started its bundled Node runtime and served the editor successfully. No SQL server or local content database is used.
+- Android debug APK compiled successfully. Real-device behavior and real bucket credentials/CORS must still be tested; it is not represented as production validated.
+- npm dependency audit reported zero vulnerabilities after the CLI archive dependency override.
+- GitHub upload/deployment, DNS cutover, account activation, real R2 uploads and migration of saved live content have not been performed.
 
-- React production build and packaged Node runtime build.
-- Node HTTP editing API with a local database and private image files.
-- Actual MySQL 8 sessions, prepared queries, upserts and atomic login limits in an isolated temporary instance. Existing databases were not used.
-- SQLite-to-MySQL import preserving IDs, Unicode, statuses and uploaded image bytes.
-- Export/restore checksums, tampered files/paths, non-empty-target refusal and repeated-import handling.
-- Legacy Sites export protocol against a test double, including private media references, logout and the 100-event guard.
-- S3/R2 SDK command adapter against a test double, without a real subscription.
-- Origin/CSRF checks, admin exclusion, static-file isolation, restart persistence, draft privacy, gallery restore, production configuration and Pixel consent/event tests.
+Earlier Hostinger/MySQL notes under legacy-hostinger/docs describe the previous architecture and are not deployment instructions for the current iteration. Use R2-PAGES-SETUP.md instead.
 
-Still requires owner access:
+The temporary GitHub Pages project base /purissa-website/ was also browser-tested: direct gallery route, loaded images, prefixed navigation and transition to Beranda passed. For Android source builds on Windows, prefer a short checkout path; long Gradle cache paths caused packaging failures in the original deep workspace, so the final APK was built from an isolated short-path copy of the same source and web assets.
 
-- Actual Hostinger plan/runtime settings, database privileges, proxy chain, durable storage, domain/HTTPS and deployment.
-- Final live Sites content export; only defaults are bundled here.
-- Real S3/R2 connectivity if selected. No billing or storage account was created.
-- GitHub remote creation/push and GitHub Actions execution. Workflow files are prepared locally.
-- Meta receipt on the final public domain.
+## Temporary launch, 4 December 2026
 
-No Hostinger deployment is claimed. Browser verification and final test results accompany the preparation handoff.
-
-Browser verification completed: local Node.js admin login, prefilled Edit Events selector, immediate hook preview and explicit event save all succeeded. Screenshot evidence is supplied with the preparation package.
-
-Final local automated run: 12 tests passed, with one MySQL-only test intentionally skipped by the default suite. The separate isolated MySQL run passed both actual MySQL editing and SQLite-to-MySQL restore tests. Production dependency audit reported zero known vulnerabilities. GitHub CI and real Hostinger/R2 connectivity remain unverified until accounts are connected.
+R2 is optional at build/runtime. public/site/content.json and its media are included in dist and validated during the build. The consent popup and cookie-settings button have been removed; banner-free Pixel tracking preserves previously recorded opt-outs. Existing Sites events and all 25 image records were read and match the bundled version; no saved live edits are omitted. There are no video files in the currently supplied media library. Account publication and deployment status are reported separately by the deployment result.

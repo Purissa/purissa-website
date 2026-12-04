@@ -934,3 +934,168 @@ footer.site-footer {
     justify-self: start;
   }
 }
+
+/* Shared media preserves the original image layout, with first-frame posters. */
+.seamless-media {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #10110f;
+  isolation: isolate;
+}
+.seamless-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.seamless-media video.media-ready {
+  opacity: 1;
+}
+.seamless-media .media-poster {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media-motion {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 3;
+  border: 0;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  background: #08090980;
+  color: #fff;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  filter: saturate(0.65);
+}
+.hero-media > img,
+.hero-media > .seamless-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% 40%;
+}
+.hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      #080909 0%,
+      #080909e8 22%,
+      #08090990 45%,
+      #08090915 76%
+    ),
+    linear-gradient(0deg, #080909, transparent 50%);
+}
+.intro-visual > .seamless-media,
+.ritual-photo > .seamless-media {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+}
+.art > .seamless-media {
+  height: 100%;
+  width: 100%;
+  min-height: 440px;
+}
+.preview-grid > .seamless-media {
+  width: 100%;
+  aspect-ratio: 3/4;
+}
+.managed-event-gallery .seamless-media {
+  width: 100%;
+  aspect-ratio: 4/3;
+}
+#lightbox > .seamless-media {
+  width: min(85vw, 1000px);
+  height: 75vh;
+}
+.admin-media-grid .seamless-media {
+  width: 100%;
+  height: 200px;
+}
+.admin-gallery-preview > .seamless-media {
+  height: 440px;
+}
+.local-connection {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: #191d17;
+  color: #d4c193;
+  font-size: 14px;
+}
+.local-connection button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid #575b43;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+.admin-upload input {
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  .art > .seamless-media {
+    min-height: 300px;
+  }
+  .local-connection {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .hero-media > img {
+    object-position: 65% center;
+  }
+}
+
+.art .seamless-media,
+.intro-visual .seamless-media,
+.ritual-photo .seamless-media {
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+}
+.admin-image-row > .seamless-media {
+  width: 80px;
+  height: 90px;
+  flex-shrink: 0;
+}
+.hero-media .media-motion {
+  z-index: 5;
+}
+
+.art .media-reserved {
+  display: block;
+  aspect-ratio: 4/5;
+  background: #10110f;
+  margin: 0;
+}
+.media-motion {
+  font-size: 10px;
+}

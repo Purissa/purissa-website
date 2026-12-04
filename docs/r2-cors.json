@@ -1,0 +1,25 @@
+[
+  {
+    "AllowedOrigins": [
+      "http://127.0.0.1:8765",
+      "https://localhost",
+      "https://purissa.github.io",
+      "https://purissa-sakyant.id",
+      "https://www.purissa-sakyant.id"
+    ],
+    "AllowedMethods": [
+      "GET",
+      "HEAD",
+      "PUT",
+      "POST",
+      "DELETE"
+    ],
+    "AllowedHeaders": [
+      "*"
+    ],
+    "ExposeHeaders": [
+      "ETag"
+    ],
+    "MaxAgeSeconds": 3600
+  }
+]

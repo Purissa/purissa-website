@@ -1,0 +1,12 @@
+{
+  "appId": "id.purissa.admin",
+  "appName": "Purissa Admin",
+  "webDir": "admin-dist",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "localhost"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -1,5 +1,6 @@
+import Media from './Media.jsx';
 import { useDeferredValue, useEffect, useState } from 'react';
-import { api, prepareImage } from '../adminApi.js';
+import { api, prepareMedia } from '../adminApi.js';
 import { contentSaved } from '../content.jsx';
 import { HomeIntro, Philosophy } from './Sections.jsx';
 const newImage = (position) => ({
@@ -64,7 +65,7 @@ export default function ImageManager({ session, onDirtyChange, onEvents }) {
     setUploading(true);
     setError('');
     try {
-      const blob = await prepareImage(file);
+      const { blob, posterBlob } = await prepareMedia(file);
       const url = URL.createObjectURL(blob);
       setDraft((current) => ({ ...current, src: url }));
       try {
@@ -75,11 +76,14 @@ export default function ImageManager({ session, onDirtyChange, onEvents }) {
             'X-CSRF-Token': session.csrf,
           },
           body: blob,
+          posterBlob,
         });
         setDraft((current) => ({
           ...current,
           src: data.image.url,
           uploadId: data.image.id,
+          type: data.image.type,
+          poster: data.image.poster,
         }));
         setDirty(true);
       } catch (e) {
@@ -241,7 +245,7 @@ export default function ImageManager({ session, onDirtyChange, onEvents }) {
                 onClick={() => open('gallery-edit', image)}
                 className={image.deleted ? 'removed' : ''}
               >
-                <img src={image.src} alt={image.alt} />
+                <Media showControl={false} media={image} alt={image.alt} />
                 <span>
                   <strong>{image.title}</strong>
                   <small>
@@ -366,13 +370,13 @@ export default function ImageManager({ session, onDirtyChange, onEvents }) {
                   : 'Pilih gambar'}
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept="image/jpeg,image/png,image/webp,video/mp4"
                 disabled={busy || uploading}
                 onChange={replace}
               />
               <small>
-                JPG, PNG, WebP · maksimal 5 MB. Belum tampil publik sampai
-                disimpan.
+                JPG, PNG, WebP · 5 MB. MP4 (H.264) · 500 MB. Belum tampil publik
+                sampai disimpan.
               </small>
             </label>
             {menu !== 'general' && (
@@ -443,7 +447,8 @@ export default function ImageManager({ session, onDirtyChange, onEvents }) {
                   </div>
                 )}
                 {preview.src ? (
-                  <img
+                  <Media
+                    media={preview}
                     src={preview.src}
                     alt={preview.alt || 'Preview gambar'}
                   />

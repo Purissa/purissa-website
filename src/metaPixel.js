@@ -122,3 +122,8 @@ let browserTracker;
 export function getPixelTracker() {
   return (browserTracker ||= createPixelTracker(window, document));
 }
+
+// Preserve a visitor's previous explicit opt-out when the banner is absent.
+export function trackingAllowed(savedChoice) {
+  return savedChoice !== 'rejected';
+}

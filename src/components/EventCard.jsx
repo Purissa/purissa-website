@@ -1,3 +1,4 @@
+import Media, { preloadMedia } from './Media.jsx';
 import { whatsappUrl } from '../data/site.js';
 export function dateRange(event) {
   if (
@@ -23,7 +24,8 @@ export default function EventCard({ event, preview = false }) {
   return (
     <article className="managed-event">
       {event.images?.[0]?.url ? (
-        <img
+        <Media
+          media={event.images[0]}
           className="managed-event-cover"
           src={event.images[0].url}
           alt={event.images[0].caption || event.title || 'Event Purissa'}
@@ -50,7 +52,7 @@ export default function EventCard({ event, preview = false }) {
           <div className="managed-event-gallery">
             {event.images.slice(1).map((image) => (
               <figure key={image.id}>
-                <img src={image.url} alt={image.caption || event.title} />
+                <Media media={image} alt={image.caption || event.title} />
                 {image.caption && <figcaption>{image.caption}</figcaption>}
               </figure>
             ))}

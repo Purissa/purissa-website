@@ -1,8 +1,7 @@
 import {
-  lazy,
-  Suspense,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -24,11 +23,9 @@ import {
 import { Gallery, EventCarousel } from './components/Carousels.jsx';
 import * as Sections from './components/Sections.jsx';
 import faq from './data/faq.json';
-import images from './data/gallery.json';
-import eventSlides from './data/eventSlides.json';
 import { useReducedMotion } from './hooks.js';
 import SocialsPage from './components/SocialsPage.jsx';
-const AdminRoom = lazy(() => import('./components/AdminRoom.jsx'));
+
 import PublishedEvents from './components/PublishedEvents.jsx';
 const pages = {
   '/': { title: 'Purissa · Sak Yant & Blessing di Jakarta', Component: Home },
@@ -132,7 +129,14 @@ function LegacyRedirect() {
   return <Navigate replace to={path + location.search + location.hash} />;
 }
 function PublicApp() {
-  const location = useLocation(),
+  const rawLocation = useLocation();
+  const location = useMemo(
+      () => ({
+        ...rawLocation,
+        pathname: rawLocation.pathname.replace(/\/$/, '') || '/',
+      }),
+      [rawLocation],
+    ),
     navigationType = useNavigationType(),
     reduced = useReducedMotion();
   const [display, setDisplay] = useState(location),
@@ -140,17 +144,6 @@ function PublicApp() {
   const main = useRef(null),
     positions = useRef(new Map()),
     previous = useRef(location);
-  useEffect(() => {
-    const sources = new Set([
-      ...images.map((image) => image.src),
-      ...eventSlides.map((slide) => slide.image),
-      '/assets/events/candle-blessing-ceremony.jpg',
-    ]);
-    sources.forEach((src) => {
-      const image = new Image();
-      image.src = src;
-    });
-  }, []);
   useEffect(() => {
     if (location.key === display.key) return;
     positions.current.set(previous.current.key, window.scrollY);
@@ -224,21 +217,5 @@ function PublicApp() {
 }
 
 export default function App() {
-  return (
-    <Routes>
-      <Route
-        path="/admin-room"
-        element={
-          <Suspense
-            fallback={
-              <main className="admin-loading">Membuka Admin Room…</main>
-            }
-          >
-            <AdminRoom />
-          </Suspense>
-        }
-      />
-      <Route path="*" element={<PublicApp />} />
-    </Routes>
-  );
+  return <PublicApp />;
 }
