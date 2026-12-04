@@ -2,14 +2,15 @@ import { contact } from './data/site.js';
 // Public Pixel ID, not a secret. No Conversions API token belongs in browser code.
 export const PIXEL_ID = '4150118291916016';
 export const CONSENT_KEY = 'purissa-marketing-consent-v1';
-const publicPaths = new Set([
-  '/',
-  '/sak-yant',
-  '/gallery',
-  '/events',
-  '/faq',
-  '/socials',
-]);
+const pageNames = Object.freeze({
+  '/': 'Beranda',
+  '/sak-yant': 'Sak Yant & Blessing',
+  '/gallery': 'Galeri',
+  '/events': 'Event',
+  '/faq': 'FAQ',
+  '/socials': 'Socials & Kontak',
+});
+const publicPaths = new Set(Object.keys(pageNames));
 export function publicPath(pathname) {
   const path =
     pathname === '/index.html'
@@ -85,7 +86,10 @@ export function createPixelTracker(win, doc) {
   function page() {
     if (!enabled || !currentPath || currentPath === lastPath) return false;
     boot();
-    win.fbq('trackSingle', PIXEL_ID, 'PageView');
+    win.fbq('trackSingle', PIXEL_ID, 'PageView', {
+      page_name: pageNames[currentPath],
+      page_path: currentPath,
+    });
     lastPath = currentPath;
     return true;
   }

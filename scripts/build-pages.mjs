@@ -10,12 +10,27 @@ import path from 'node:path';
 import { validateContent } from '../src/contentModel.js';
 if (!/^\/[a-zA-Z0-9_/-]*$/.test(base) || !base.endsWith('/'))
   throw new Error('Invalid VITE_BASE_PATH');
+const domain = process.env.SITE_DOMAIN || '';
+if (domain && domain !== 'purissa-sakyant.id')
+  throw new Error('Unexpected custom domain');
+if (domain && base !== '/')
+  throw new Error('A custom domain requires VITE_BASE_PATH=/');
+const index = await readFile('dist/index.html', 'utf8');
+const pageHtml = (route) =>
+  domain
+    ? index.replace(
+        '</head>',
+        `<link rel="canonical" href="https://${domain}${route}"></head>`,
+      )
+    : index;
+await writeFile('dist/index.html', pageHtml('/'));
 for (const route of ['sak-yant', 'gallery', 'events', 'faq', 'socials']) {
   await mkdir('dist/' + route, { recursive: true });
-  await copyFile('dist/index.html', 'dist/' + route + '/index.html');
-  await copyFile('dist/index.html', 'dist/' + route + '.html');
+  await writeFile('dist/' + route + '/index.html', pageHtml('/' + route));
+  await writeFile('dist/' + route + '.html', pageHtml('/' + route));
 }
 await copyFile('dist/index.html', 'dist/404.html');
+if (domain) await writeFile('dist/CNAME', domain + '\n');
 await writeFile('dist/.nojekyll', '');
 // No editor or credential-handling code may ship with the public site.
 async function check(dir) {

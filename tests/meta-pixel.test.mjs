@@ -143,3 +143,35 @@ test('banner-free tracking preserves an earlier explicit rejection', async () =>
   assert.equal(trackingAllowed('accepted'), true);
   assert.equal(trackingAllowed('rejected'), false);
 });
+
+test('PageViews include stable readable names and paths without duplicate alias events', () => {
+  const { tracker, calls } = setup();
+  tracker.consent(true);
+  const pages = [
+    ['/', 'Beranda'],
+    ['/sak-yant', 'Sak Yant & Blessing'],
+    ['/gallery', 'Galeri'],
+    ['/events', 'Event'],
+    ['/faq', 'FAQ'],
+    ['/socials', 'Socials & Kontak'],
+  ];
+  for (const [path, name] of pages) {
+    tracker.navigate(path);
+    assert.deepEqual(calls.at(-1), [
+      'trackSingle',
+      PIXEL_ID,
+      'PageView',
+      { page_name: name, page_path: path },
+    ]);
+    tracker.navigate(path === '/' ? '/index.html' : path + '.html');
+  }
+  assert.equal(
+    calls.filter((call) => call[2] === 'PageView').length,
+    pages.length,
+  );
+  tracker.navigate('/admin-room');
+  assert.equal(
+    calls.filter((call) => call[2] === 'PageView').length,
+    pages.length,
+  );
+});

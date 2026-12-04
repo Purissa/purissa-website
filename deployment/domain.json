@@ -1,0 +1,71 @@
+{
+  "domain": "purissa-sakyant.id",
+  "repository": "Purissa/purissa-website",
+  "github_url": "https://purissa.github.io/purissa-website/",
+  "required_records": [
+    {
+      "type": "A",
+      "name": "@",
+      "value": "185.199.108.153",
+      "ttl": 300
+    },
+    {
+      "type": "A",
+      "name": "@",
+      "value": "185.199.109.153",
+      "ttl": 300
+    },
+    {
+      "type": "A",
+      "name": "@",
+      "value": "185.199.110.153",
+      "ttl": 300
+    },
+    {
+      "type": "A",
+      "name": "@",
+      "value": "185.199.111.153",
+      "ttl": 300
+    },
+    {
+      "type": "CNAME",
+      "name": "www",
+      "value": "purissa.github.io",
+      "ttl": 300
+    }
+  ],
+  "optional_ipv6_records": [
+    {
+      "type": "AAAA",
+      "name": "@",
+      "value": "2606:50c0:8000::153",
+      "ttl": 300
+    },
+    {
+      "type": "AAAA",
+      "name": "@",
+      "value": "2606:50c0:8001::153",
+      "ttl": 300
+    },
+    {
+      "type": "AAAA",
+      "name": "@",
+      "value": "2606:50c0:8002::153",
+      "ttl": 300
+    },
+    {
+      "type": "AAAA",
+      "name": "@",
+      "value": "2606:50c0:8003::153",
+      "ttl": 300
+    }
+  ],
+  "current_nameservers": [
+    "ns1.taplink.cc",
+    "ns2.taplink.cc"
+  ],
+  "old_apex_A": [
+    "178.128.55.225"
+  ],
+  "checked_on": "2026-12-04"
+}
