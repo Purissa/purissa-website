@@ -32,9 +32,9 @@ export const eventList = [
   },
 ];
 
-// Add an email address here when ready. Until then email sending stays disabled.
+// Update this address to change email booking and the Socials form together.
 export const contact = {
-  email: null,
+  email: 'purissaworks@gmail.com',
   socialProfiles: [
     {
       name: 'Instagram',

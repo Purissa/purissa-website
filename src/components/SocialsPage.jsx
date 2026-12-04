@@ -106,9 +106,11 @@ export default function SocialsPage() {
                 {contact.email ? 'Email Purissa' : 'Email segera tersedia'}
               </strong>
               <p>
-                {contact.email
-                  ? contact.email
-                  : 'Alamat email belum tersedia. Formulir ini belum dapat mengirim pesan. Anda dapat menyalin draf dan menghubungi kami melalui WhatsApp.'}
+                {contact.email ? (
+                  <a href={'mailto:' + contact.email}>{contact.email}</a>
+                ) : (
+                  'Alamat email belum tersedia. Formulir ini belum dapat mengirim pesan. Anda dapat menyalin draf dan menghubungi kami melalui WhatsApp.'
+                )}
               </p>
             </div>
           </div>

@@ -119,10 +119,18 @@ export function Booking() {
           <BrandIcon name="WhatsApp" />
           Booking via WhatsApp <span aria-hidden="true">↗</span>
         </a>
-        <Link className="button email-booking" to="/socials#email">
+        <a
+          className="button email-booking"
+          href={
+            'mailto:' +
+            contact.email +
+            '?subject=' +
+            encodeURIComponent('Booking Sak Yant')
+          }
+        >
           <MailIcon />
           Booking via Email <span aria-hidden="true">↗</span>
-        </Link>
+        </a>
       </div>
       {!contact.email && (
         <p className="booking-email-note">
